@@ -16,7 +16,7 @@ Formålet er at gøre systemet til brugerens eget: en arbejdsmappe med `CLAUDE.m
 
 ## Trin 1: Arbejdsmappen
 
-Bekræft, hvor `CLAUDE.md` og `memory/` skal ligge. Foreslå en tom mappe, fx `~/Documents/Numina` (eller `workspace/` i udviklings-repoet). Den må aldrig ligge inde i selve pluginnet.
+Bekræft, hvor `CLAUDE.md` og `memory/` skal ligge. Foreslå en tom mappe, fx `~/Documents/Numina` eller `~/projects/numina-workspace`. Den må aldrig ligge inde i pluginnet eller i et git-repo, så bilag og regnskab ikke kan blive committet eller ryddet væk af `git clean`.
 
 Findes der allerede `CLAUDE.md` eller `memory/` i mappen, så stop og giv to valg:
 - brug en ny, tom mappe, eller

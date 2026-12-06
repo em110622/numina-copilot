@@ -21,13 +21,18 @@ numina-copilot/
 │   ├── scripts/befordring.py
 │   ├── templates/                    # CLAUDE.md og memory/ til setup
 │   └── hooks/                        # SessionStart: peg på hukommelsen
-└── workspace/                        # DINE DATA (gitignored, aldrig i pluginnet)
-    ├── CLAUDE.md
-    ├── memory/  (profil, befordring, beslutninger, skill-improvements, _backups)
-    └── bilag/   (rejsekort, udligninger)
 ```
 
-Pluginnet og dine data er adskilt. En opdatering af pluginnet rører aldrig `workspace/`. Arbejdsmappen kan flyttes hvorhen som helst; stien står i `memory/profil.md`.
+Dine data ligger **ikke** i dette repo, men i en separat arbejdsmappe, som setup opretter, fx:
+
+```
+numina-workspace/
+├── CLAUDE.md
+├── memory/  (profil, befordring, beslutninger, skill-improvements, _backups)
+└── bilag/   (rejsekort, udligninger)
+```
+
+Pluginnet og dine data er adskilt. En opdatering af pluginnet rører aldrig arbejdsmappen, og bilag kan aldrig ende i git. Stien står i `memory/profil.md`.
 
 ## Hjælpere
 
@@ -44,7 +49,8 @@ Pluginnet og dine data er adskilt. En opdatering af pluginnet rører aldrig `wor
 
 - Ret skills og script her i `plugins/numina-copilot/`.
 - Hæv versionen i `plugin.json` og skriv i `CHANGELOG.md`. Hooken meddeler opdateringen én gang.
-- Test scriptet: `python3 plugins/numina-copilot/scripts/befordring.py status --md workspace/memory/befordring.md`.
+- Test scriptet: `python3 plugins/numina-copilot/scripts/befordring.py status --md ../numina-workspace/memory/befordring.md`.
+- Forbedringer fra self-improvement og improve rettes her, committes og pushes. Arbejdsmappen rører aldrig git.
 
 ## Installation (når det er klar)
 

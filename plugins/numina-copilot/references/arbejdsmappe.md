@@ -17,7 +17,7 @@ Fælles regler for alle Numina Co-Pilot-skills. Læs denne fil, før en skill l�
 ## Find arbejdsmappen
 
 1. Hvis den aktuelle mappe har `memory/profil.md`, er det arbejdsmappen.
-2. Ellers se i de forbundne mapper (`get_device_info` → `connectedFolders`) efter en mappe med `memory/profil.md`. I udviklings-repoet er det `workspace/` ved siden af `plugins/`.
+2. Ellers se i de forbundne mapper (`get_device_info` → `connectedFolders`) efter en mappe med `memory/profil.md`. Den ligger typisk ved siden af plugin-repoet, fx `~/projects/numina-workspace`.
 3. Findes den ikke, så spørg brugeren eller tilbyd setup. Gæt ikke.
 
 Stien står også i `memory/profil.md` under **Arbejdsmappe**.
@@ -35,7 +35,7 @@ Scriptet kræver `python3`, `pdftotext` og `reportlab`.
 Kør scriptet dér, hvor arbejdsmappen ligger, så filerne ikke skal kopieres frem og tilbage:
 
 - **Lokal shell** (Cowork på Macen, Claude Code): kør direkte.
-- **Cloud-session forbundet til Macen**: kør med `device_bash`. Forbundne mapper ligger under `$HOME/mnt/<mappenavn>`. Find navnet med `ls $HOME/mnt`. Med `~/projects` forbundet er arbejdsmappen `$HOME/mnt/projects/numina-copilot/workspace`.
+- **Cloud-session forbundet til Macen**: kør med `device_bash`. Forbundne mapper ligger under `$HOME/mnt/<mappenavn>`. Find navnet med `ls $HOME/mnt`. Med `~/projects` forbundet er arbejdsmappen fx `$HOME/mnt/projects/numina-workspace`.
 
 Filer, der hentes i sessionen (fx PDF'er fra Gmail), skal over i arbejdsmappen, før scriptet kan læse dem. I en cloud-session: læg dem i `/mnt/user-data/outputs/` og kald `device_commit_files` til `<arbejdsmappe>/bilag/rejsekort/<Gmail-ID>.pdf`.
 
