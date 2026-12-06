@@ -1,0 +1,16 @@
+{
+  "name": "numina-copilot",
+  "version": "0.1.0",
+  "description": "Numina Co-Pilot: holder styr på bilag til bogføringen i Numina. Lærer din opsætning at kende (kunder, adresser, regler), kører konkrete hjælpere som befordring (Rejsekort-bilag og udligning af udlæg) og forbedrer sig selv ud fra, hvordan du bruger den.",
+  "author": {
+    "name": "Frederik Christensen"
+  },
+  "keywords": [
+    "bogføring",
+    "numina",
+    "bilag",
+    "befordring",
+    "udlæg",
+    "memory"
+  ]
+}

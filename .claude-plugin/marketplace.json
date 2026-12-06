@@ -1,0 +1,17 @@
+{
+  "name": "numina-copilot",
+  "owner": {
+    "name": "Frederik Christensen"
+  },
+  "metadata": {
+    "description": "Numina Co-Pilot: bilag og bogføring til Numina, med hukommelse og et loop der forbedrer sig selv.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "numina-copilot",
+      "source": "./plugins/numina-copilot",
+      "description": "Overfører bilag til Numina, laver udligningsbilag og holder styr på regler som 60-dages-reglen. Starter med befordring (Rejsekort), og flere hjælpere kan komme til via self-improvement."
+    }
+  ]
+}

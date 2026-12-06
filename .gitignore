@@ -1,0 +1,10 @@
+# Dine data: hukommelse og bilag. Må aldrig med i et plugin eller et repo.
+workspace/
+
+# OS og editor
+.DS_Store
+.fuse_hidden*
+Thumbs.db
+*.swp
+*~
+__pycache__/
