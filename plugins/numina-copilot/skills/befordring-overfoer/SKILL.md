@@ -1,6 +1,6 @@
 ---
 name: befordring-overfoer
-description: Overfører nye Rejsekort-kvitteringer fra Gmail til Numina-bilagsindbakken, registrerer turene pr. kunde i befordring.md og viser status på 60-dages-reglen. Bruges ved "send mine Rejsekort-bilag til Numina", "overfør bilag", "jeg var hos NINE den 13.", "hvad mangler?", "hvor mange dage har jeg brugt", eller når en DSB-billet eller anden tur skal registreres.
+description: Overfører nye Rejsekort-kvitteringer fra Gmail til Numina-bilagsindbakken, registrerer turene pr. kunde i befordring.md og viser status på 60-dages-reglen. Bruges ved "send mine Rejsekort-bilag til Numina", "overfør bilag", "jeg var hos en anden kunde den 13.", "hvad mangler?", "hvor mange dage har jeg brugt", eller når en DSB-billet eller anden tur skal registreres.
 ---
 
 # Befordring: overfør bilag til Numina

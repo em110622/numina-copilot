@@ -1,6 +1,6 @@
 ---
 name: befordring-udlign
-description: Laver udligningsbilag for befordringsudlæg pr. kunde til og med en dato (standard i dag), viser dem til godkendelse, og sender de godkendte til Numina og markerer turene som udlignet. Bruges ved "udlign befordring", "udlign til 30. november", "lav udligningsbilag", "udlign NINE pr. dags dato".
+description: Laver udligningsbilag for befordringsudlæg pr. kunde til og med en dato (standard i dag), viser dem til godkendelse, og sender de godkendte til Numina og markerer turene som udlignet. Bruges ved "udlign befordring", "udlign til 30. november", "lav udligningsbilag", "udlign <kunde> pr. dags dato".
 ---
 
 # Befordring: udligning af udlæg pr. dags dato

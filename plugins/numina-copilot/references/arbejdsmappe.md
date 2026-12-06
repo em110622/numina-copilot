@@ -17,7 +17,7 @@ Fælles regler for alle Numina Co-Pilot-skills. Læs denne fil, før en skill l�
 ## Find arbejdsmappen
 
 1. Hvis den aktuelle mappe har `memory/profil.md`, er det arbejdsmappen.
-2. Ellers se i de forbundne mapper (`get_device_info` → `connectedFolders`) efter en mappe med `memory/profil.md`. Standardstien for Frederik er `~/projects/numina-copilot/workspace`.
+2. Ellers se i de forbundne mapper (`get_device_info` → `connectedFolders`) efter en mappe med `memory/profil.md`. I udviklings-repoet er det `workspace/` ved siden af `plugins/`.
 3. Findes den ikke, så spørg brugeren eller tilbyd setup. Gæt ikke.
 
 Stien står også i `memory/profil.md` under **Arbejdsmappe**.

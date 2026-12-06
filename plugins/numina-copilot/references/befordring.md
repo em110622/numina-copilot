@@ -21,7 +21,7 @@ Hent disse fra `memory/profil.md` og toppen af `memory/befordring.md`. Skriv dem
 ## Kunder
 
 - **Alle ture hører til den primære kunde**, medmindre brugeren udtrykkeligt siger, at han var hos en anden kunde på bestemte dage. Gæt aldrig kunden ud fra stationer eller tidspunkter.
-- Når han siger det, fx "den 13. november var jeg hos NINE", så kør `kundedag --kunde NINE --dato 2026-11-13[,...]` **før** nye ture tilføjes. Datoen huskes i tabellen Kundedage. Senere ture får automatisk den rigtige kunde, og registrerede ture rettes. Udlignede ture rettes ikke. Scriptet advarer om det, og det skal siges til brugeren.
+- Når han siger det, fx "den 13. november var jeg hos Kunde B", så kør `kundedag --kunde "Kunde B" --dato 2026-11-13[,...]` **før** nye ture tilføjes. Datoen huskes i tabellen Kundedage. Senere ture får automatisk den rigtige kunde, og registrerede ture rettes. Udlignede ture rettes ikke. Scriptet advarer om det, og det skal siges til brugeren.
 - Ny kunde: `kunde --navn X --type sekundær`. Skift primær kunde: `--type primær`.
 
 ## 60-dages-reglen (SKAT)

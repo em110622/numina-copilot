@@ -12,7 +12,7 @@ if [ ! -f "$MEM/profil.md" ]; then
   cat <<'EOF'
 Numina Co-Pilot er installeret, men der er ingen arbejdsmappe her (ingen memory/profil.md i den aktuelle mappe).
 
-INSTRUKTION TIL CLAUDE: Svar først normalt på brugerens besked. Handler beskeden om bilag, Numina, befordring eller udligning, så find arbejdsmappen som beskrevet i pluginnets references/arbejdsmappe.md (den kan ligge i en forbundet mappe, fx ~/projects/numina-copilot/workspace), og læs dens CLAUDE.md. Beder brugeren om at komme i gang, så kør setup-skillen. Ellers intet om Numina Co-Pilot.
+INSTRUKTION TIL CLAUDE: Svar først normalt på brugerens besked. Handler beskeden om bilag, Numina, befordring eller udligning, så find arbejdsmappen som beskrevet i pluginnets references/arbejdsmappe.md (den kan ligge i en forbundet mappe), og læs dens CLAUDE.md. Beder brugeren om at komme i gang, så kør setup-skillen. Ellers intet om Numina Co-Pilot.
 EOF
   exit 0
 fi
