@@ -18,6 +18,7 @@ Kør `status` og sammenlign med Gmail:
 - Mails sendt til Numina-adressen, som ikke står i `befordring.md` (sendt men ikke registreret, fx en manuel videresendelse).
 - Udligninger i `befordring.md` uden en sendt mail med samme nummer.
 - Ture ældre end 45 dage, der ikke er udlignet.
+- Skat (`skat-overblik`): betalinger til Skattestyrelsen og overførsler til privat i banken, der ikke står i `memory/skat.md`.
 
 Foreslå handlingen for hver (overfør, `manual`, gensend, udlign).
 
@@ -34,6 +35,7 @@ Tre skarpe kandidater er bedre end syv vage. En godkendt kandidat bygges som en 
 
 - 60 dage: kunder med 10 dage eller færre tilbage, eller over grænsen. Nævn, at perioden starter forfra efter 60 arbejdsdage i træk uden besøg.
 - Huller: manglende CVR, manglende tidligere dage hos en kunde, en kunde der ikke har haft ture i 3 måneder (skal den stadig være primær?).
+- Skat: mangler en sats eller et fast beløb for indeværende indkomstår i `skat.md`, er en momsfrist inden for 3 uger, eller er "Kan hæves nu" negativ?
 - Drift: står der noget i `profil.md`, der ikke længere passer (ny Gmail-adresse, ny Numina-adresse, ny afsender)?
 - Rettelser i sessioner siden sidst (ture flyttet til en anden kunde, udkast lavet om): er der et mønster, der bør blive en regel i `memory/beslutninger.md`?
 

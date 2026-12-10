@@ -36,6 +36,7 @@ Brugeren står i `memory/profil.md`. Indlæs den ved alt, der handler om bilag, 
 | Udligning, udlæg, udligningsbilag | skill `befordring-udlign` |
 | Hvorfor noget gøres, som det gøres | `memory/beslutninger.md` |
 | Forbedringer, friktion, "kan du blive bedre til" | `memory/skill-improvements.md`, skill `self-improvement` |
+| Moms, skat, B-skat, hæve, likviditet, betalt til SKAT | `memory/skat.md` via scriptet `skat.py`, skill `skat-overblik` |
 | En idé udefra (link, teknik) | skill `improve` |
 
 **Ved tvivl:** indlæs `memory/profil.md` plus den mest relevante fil.
@@ -58,6 +59,7 @@ Når der kommer nye hjælpere (fx en ny bilagstype), tilføjes en række her.
 
 - **befordring-overfoer**: nye Rejsekort-bilag til Numina, registreret pr. kunde.
 - **befordring-udlign**: udligningsbilag pr. kunde pr. dags dato, sendes på et ja.
+- **skat-overblik**: hvad der skal stå til side til moms og skat, og hvor meget der kan hæves. Logger betalinger til Skattestyrelsen.
 - **self-improvement**: afstemning, nye hjælpere, huller i hukommelsen, og gennemførsel af friktionsloggen. Kør ugentligt eller månedligt.
 - **improve**: vurderer en idé udefra mod denne opsætning.
 - **first-run**: tør kørsel af det hele.

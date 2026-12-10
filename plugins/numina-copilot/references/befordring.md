@@ -8,6 +8,8 @@ Brugeren betaler sine togrejser privat med Rejsekort-appen. Kvitteringerne komme
 3. tælles pr. kunde efter 60-dages-reglen,
 4. udlignes som udlæg pr. kunde, når brugeren beder om det, med et detaljeret bilag.
 
+Undtagelse: ture betalt med firmaets kort (**Firmakort** i `profil.md`, og DSB-billetter) er ikke udlæg. De videresendes og registreres med `--firmabetalt`, tæller i 60-dages-reglen, men udlignes aldrig.
+
 ## Oplysninger fra hukommelsen
 
 Hent disse fra `memory/profil.md` og toppen af `memory/befordring.md`. Skriv dem aldrig fast i en skill.
@@ -38,8 +40,8 @@ Hent disse fra `memory/profil.md` og toppen af `memory/befordring.md`. Skriv dem
 | Kommando | Bruges til |
 |---|---|
 | `status [--dato]` | Overblik: seneste overførsel, kundedage, registrerede Gmail-ID'er, dage brugt pr. kunde |
-| `add --pdf --gmail-id --overfort` | Tilføj en Rejsekort-faktura. Kontrollerer at turene summer til "I alt" |
-| `manual --dato --fra --til --beloeb [--kunde --afgang --ankomst --ref]` | Tur uden Rejsekort-PDF (fx DSB-billet) |
+| `add --pdf --gmail-id --overfort [--firmabetalt]` | Tilføj en Rejsekort-faktura. Kontrollerer at turene summer til "I alt" |
+| `manual --dato --fra --til --beloeb [--kunde --afgang --ankomst --ref --gmail-id --overfort --firmabetalt]` | Tur uden Rejsekort-PDF (fx DSB-billet). Med `--gmail-id` registreres mailen også som overført |
 | `kundedag --kunde --dato` | Dage hos en anden kunde end den primære |
 | `kunde --navn [--type] [--tidligere-dage]` | Opret eller ret kunde |
 | `udlign --kunde --til [--fra] [--nr-offset] --pdf-out` | Udkast til udligningsbilag. Ændrer ikke filen |
@@ -49,4 +51,7 @@ Hent disse fra `memory/profil.md` og toppen af `memory/befordring.md`. Skriv dem
 ## Andre ønsker
 
 - **"Hvad mangler?" / "hvor mange dage har jeg brugt?":** kør `status` (`--dato` for en anden dato end i dag) og svar kort pr. kunde.
-- **DSB-billet eller anden tur uden Rejsekort-PDF:** `manual`, når brugeren beder om det. Videresend også mailen til Numina, hvis den findes.
+- **DSB-billet:** fanges af `befordring-overfoer` (afsender dsb@service.dsb.dk) og registreres med `manual ... --gmail-id --firmabetalt`.
+- **Anden tur uden PDF:** `manual`, når brugeren beder om det. Videresend også mailen til Numina, hvis den findes.
+
+- [2026-12-10] Firmabetalte ture (`--firmabetalt`) og DSB tilføjet (self-improvement).

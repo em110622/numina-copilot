@@ -8,12 +8,15 @@ befordring.md er den eneste hukommelse. Scriptet laeser og skriver dens tabeller
 Kommandoer:
   init      --md FIL --navn "Fornavn Efternavn" --numina ADRESSE [--kunde K]
             Opretter en tom befordring.md (bruges af setup). Fejler, hvis filen findes.
-  add       --md FIL --pdf PDF --gmail-id ID [--overfort YYYY-MM-DD]
+  add       --md FIL --pdf PDF --gmail-id ID [--overfort YYYY-MM-DD] [--firmabetalt]
             Laeser en Rejsekort-kvittering (PDF) og tilfoejer turene + fakturaen.
             Turene faar kunden fra tabellen Kundedage, ellers den primaere kunde.
             Springer over, hvis Gmail-ID'et allerede findes.
   manual    --md FIL --dato YYYY-MM-DD --fra X --til Y --beloeb 58,00
             [--kunde K] [--afgang HH:MM] [--ankomst HH:MM] [--ref TEKST]
+            [--gmail-id ID --overfort YYYY-MM-DD] [--firmabetalt]
+  --firmabetalt: turen er betalt med firmaets kort. Den taeller i 60-dages-reglen,
+            men er ikke et udlaeg og udlignes aldrig (Udligning = "firmakort").
   kundedag  --md FIL --kunde K --dato YYYY-MM-DD[,YYYY-MM-DD...]
             Husker at brugeren var hos kunde K de dage, og retter allerede
             registrerede ture. Ture, der allerede er udlignet, aendres ikke (advarsel).
@@ -25,6 +28,9 @@ Kommandoer:
             AEndrer IKKE befordring.md.
   bekraeft  --md FIL --kunde K --til YYYY-MM-DD [--fra YYYY-MM-DD] --nr NR
             [--sendt YYYY-MM-DD]
+
+AEndringer:
+  2026-12-10  --firmabetalt paa add og manual; manual kan registrere Gmail-ID (self-improvement).
 """
 import argparse
 import datetime as dt
@@ -35,6 +41,7 @@ from decimal import Decimal
 from pathlib import Path
 
 GRAENSE = 60
+FIRMA = "firmakort"  # Udligning-vaerdi for ture betalt med firmaets kort
 MAANED = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "maj": 5, "may": 5, "jun": 6,
           "jul": 7, "aug": 8, "sep": 9, "okt": 10, "oct": 10, "nov": 11, "dec": 12}
 
@@ -308,7 +315,7 @@ Dage hos en anden kunde end den primære.
 
 ## Ture
 
-En linje per tur. Kolonnen Udligning er tom, indtil turen er udlignet.
+En linje per tur. Kolonnen Udligning er tom, indtil turen er udlignet. "firmakort" betyder betalt med firmaets kort: tæller i 60-dages-reglen, men udlignes ikke.
 
 {table(TUR_COLS, data["ture"])}
 
@@ -424,23 +431,31 @@ def cmd_add(a):
     kunder = set()
     for t in p["ture"]:
         t["Kunde"] = kunde_for_dato(data, t["Dato"])
-        t["Udligning"] = ""
+        t["Udligning"] = FIRMA if a.firmabetalt else ""
         kunder.add(t["Kunde"])
         data["ture"].append(t)
     write_md(a.md, data)
     print(f"TILFØJET: {a.gmail_id} {p['dato']} {len(p['ture'])} ture {fmt(p['total'])} kr. "
-          f"kunde: {', '.join(sorted(kunder))}")
+          f"kunde: {', '.join(sorted(kunder))}" + (" (firmabetalt)" if a.firmabetalt else ""))
 
 
 def cmd_manual(a):
     data = read_md(a.md)
+    if a.gmail_id and any(f["Gmail-ID"] == a.gmail_id for f in data["fakturaer"]):
+        print(f"SPRUNGET OVER: {a.gmail_id} findes allerede")
+        return
     kunde = find_kunde(data, a.kunde) if a.kunde else kunde_for_dato(data, a.dato)
+    ref = a.ref or "manuel"
     data["ture"].append({"Dato": a.dato, "Kunde": kunde, "Afgang": a.afgang or "",
                          "Fra": clean_st(a.fra), "Ankomst": a.ankomst or "",
                          "Til": clean_st(a.til), "Beløb": dkk(a.beloeb),
-                         "Reference": a.ref or "manuel", "Udligning": ""})
+                         "Reference": ref, "Udligning": FIRMA if a.firmabetalt else ""})
+    if a.gmail_id:
+        data["fakturaer"].append({"Gmail-ID": a.gmail_id, "Rejsedato": a.dato,
+                                  "Reference": ref, "Beløb": dkk(a.beloeb),
+                                  "Overført til Numina": a.overfort or ""})
     write_md(a.md, data)
-    print(f"TILFØJET manuel tur ({kunde})")
+    print(f"TILFØJET manuel tur ({kunde})" + (" (firmabetalt)" if a.firmabetalt else ""))
 
 
 def cmd_kundedag(a):
@@ -455,7 +470,7 @@ def cmd_kundedag(a):
         rettet = 0
         for t in data["ture"]:
             if t["Dato"] == d and t["Kunde"] != kunde:
-                if t["Udligning"]:
+                if t["Udligning"] and t["Udligning"] != FIRMA:
                     print(f"ADVARSEL: tur {d} {t['Afgang']} er udlignet i {t['Udligning']} "
                           f"som {t['Kunde']} og ændres ikke")
                     continue
@@ -553,12 +568,14 @@ def main():
     p.add_argument("--kunde"); p.set_defaults(f=cmd_init)
     p = sub.add_parser("add"); p.add_argument("--md", required=True)
     p.add_argument("--pdf", required=True); p.add_argument("--gmail-id", required=True)
-    p.add_argument("--overfort"); p.set_defaults(f=cmd_add)
+    p.add_argument("--overfort")
+    p.add_argument("--firmabetalt", action="store_true"); p.set_defaults(f=cmd_add)
     p = sub.add_parser("manual"); p.add_argument("--md", required=True)
     for k in ("dato", "fra", "til", "beloeb"):
         p.add_argument(f"--{k}", required=True)
-    for k in ("kunde", "afgang", "ankomst", "ref"):
+    for k in ("kunde", "afgang", "ankomst", "ref", "gmail-id", "overfort"):
         p.add_argument(f"--{k}")
+    p.add_argument("--firmabetalt", action="store_true")
     p.set_defaults(f=cmd_manual)
     p = sub.add_parser("kundedag"); p.add_argument("--md", required=True)
     p.add_argument("--kunde", required=True); p.add_argument("--dato", required=True)

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Numina Co-Pilot: bilag og bogføring til Numina, med hukommelse og et loop der forbedrer sig selv.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {

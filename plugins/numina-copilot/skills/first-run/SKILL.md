@@ -14,7 +14,8 @@ Brugeren har lige kørt setup, men intet har kørt endnu. Kør hver hjælper én
 1. **Status.** Kør `status`. Tjek: stemmer kunderne, kundedagene og den seneste overførsel?
 2. **Overførsel (tør).** Søg i Gmail som i `befordring-overfoer` trin 3-4. Vis listen over mails, der *ville* blive sendt, med dato og beløb fra emnet. Tjek: er det de rigtige mails, og er der nogen, der mangler?
 3. **Udligning (tør).** Lav udkast pr. kunde til og med i dag som i `befordring-udlign` trin 2, og vis PDF'erne. Tjek: står navn, periode og beløb rigtigt?
-4. **Self-improvement (let).** Nævn tydelige huller i hukommelsen (fx manglende tidligere dage hos en kunde, manglende CVR) og første kandidater til forbedringer.
+4. **Skat-overblik.** Kør "hvor meget kan jeg hæve?" som i `skat-overblik`, men log intet. Tjek: stemmer banksaldo, momsperiode, sats eller fast beløb og buffer?
+5. **Self-improvement (let).** Nævn tydelige huller i hukommelsen (fx manglende tidligere dage hos en kunde, manglende CVR) og første kandidater til forbedringer.
 
 ## Kalibreringsspørgsmål efter hvert trin
 
